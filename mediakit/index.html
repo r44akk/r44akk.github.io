@@ -141,7 +141,7 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 }
 
 /* Brands */
-.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .logos li { display: grid; gap: 10px; min-width: 0; }
 .logo { display: grid; place-items: center; height: 120px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
 .logo img { max-width: 100%; max-height: 52px; width: auto; height: auto; object-fit: contain; filter: var(--logo); opacity: .85; transition: opacity .2s; }
@@ -149,7 +149,7 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .kind { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .also { display: grid; gap: 12px; }
 .also .brands span { font-size: 14px; padding: 6px 14px; }
-@media (max-width: 760px) { .logos { grid-template-columns: repeat(2, 1fr); } .logo { height: 100px; } }
+@media (max-width: 760px) { .logos { grid-template-columns: repeat(2, 1fr); } .logos li:last-child { grid-column: 1 / -1; } .logo { height: 100px; } }
 
 .brands { display: flex; flex-wrap: wrap; gap: 10px; }
 .brands span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 500; background: var(--surface); }
@@ -321,12 +321,13 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
       <li><span class="logo"><img src="logos/versace.svg" alt="Versace" width="190" height="34"></span><span class="kind">Luxury fashion</span></li>
       <li><span class="logo"><img src="logos/atkinsons.svg" alt="Atkinsons London 1799" width="96" height="61"></span><span class="kind">Fragrance</span></li>
       <li><span class="logo"><img src="logos/arabian-oud.png" alt="Arabian Oud" width="196" height="49"></span><span class="kind">Fragrance</span></li>
+      <li><span class="logo"><img src="logos/remington.png" alt="Remington" width="196" height="46"></span><span class="kind">Hair &amp; grooming</span></li>
       <li><span class="logo"><img src="logos/buttermilk.svg" alt="Buttermilk" width="168" height="29"></span><span class="kind">Influencer agency</span></li>
     </ul>
     <div class="also">
       <p class="label">Also featured</p>
       <div class="brands">
-        <span>Ralph Lauren</span><span>Ibrahim Al Qurashi</span><span>Gtech</span><span>SRS Collection</span><span>Tesla</span><span>Remington</span>
+        <span>Ralph Lauren</span><span>Ibrahim Al Qurashi</span><span>Gtech</span><span>SRS Collection</span><span>Tesla</span>
       </div>
     </div>
   </section>
