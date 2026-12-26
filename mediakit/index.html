@@ -216,6 +216,13 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
   .logo { height: 90px; }
   .posts a::after { content: none; }
 }
+
+/* Testimonials: hidden until there is at least one quote in QUOTES (see script) */
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.quote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; align-content: space-between; }
+.quote blockquote { margin: 0; font-size: 17px; line-height: 1.5; }
+.quote figcaption { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
+.quote figcaption b { color: var(--fg); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -337,6 +344,14 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
     </div>
   </section>
 
+  <section id="quotes" hidden>
+    <header>
+      <p class="label">Testimonials</p>
+      <h2>What brands say</h2>
+    </header>
+    <div class="quotes" id="quoteList"></div>
+  </section>
+
   <section>
     <header>
       <p class="label">Ways to work together</p>
@@ -378,6 +393,20 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
     };
     try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
   });
+  // Testimonials: add approved quotes here, e.g. { text: "Great to work with.", name: "Jo Smith", role: "Marketing Manager", brand: "Brand" }
+  const QUOTES = [];
+  if (QUOTES.length) {
+    const list = document.getElementById('quoteList');
+    QUOTES.forEach(q => {
+      const fig = document.createElement('figure'); fig.className = 'quote';
+      const bq = document.createElement('blockquote'); bq.textContent = '\u201c' + q.text + '\u201d';
+      const cap = document.createElement('figcaption');
+      const b = document.createElement('b'); b.textContent = q.name;
+      const sub = document.createElement('span'); sub.textContent = [q.role, q.brand].filter(Boolean).join(', ');
+      cap.append(b, sub); fig.append(bq, cap); list.append(fig);
+    });
+    document.getElementById('quotes').hidden = false;
+  }
   document.getElementById('save').addEventListener('click', () => window.print());
 </script>
 </body>

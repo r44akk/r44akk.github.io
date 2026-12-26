@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Feedback for rak</title>
+<meta name="description" content="Share feedback on working with rak (@r44akk).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f6f5f2; --surface: #ffffff; --fg: #16171a; --muted: #62646b; --line: #e2e0da; --volt: #2f5bff; --volt-soft: #e7ecff;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #111215; --surface: #1a1c21; --fg: #f1f0ec; --muted: #9a9ca4; --line: #2b2e35; --volt: #7d97ff; --volt-soft: #1f2640; color-scheme: dark; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: 48px 64px; display: grid; gap: 28px; }
+h1 { font-family: var(--display); font-size: clamp(34px, 7vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--volt); }
+p { margin: 0; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); font-size: 17px; max-width: 52ch; }
+form { display: grid; gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.field { display: grid; gap: 6px; }
+.field > label, legend { font: 600 14px var(--body); }
+.hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+input[type=text], textarea, select {
+  width: 100%; font: 16px var(--body); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+}
+textarea { min-height: 130px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--volt); outline-offset: 2px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+legend { padding: 0; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { position: relative; }
+.opts input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.opts span { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font: 600 14px var(--body); background: var(--bg); }
+.opts input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.opts input:focus-visible + span { outline: 2px solid var(--volt); outline-offset: 2px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+.hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+button[type=submit] { justify-self: start; font: 600 15px var(--body); background: var(--fg); color: var(--bg); border: 0; border-radius: 999px; padding: 13px 24px; cursor: pointer; }
+button[disabled] { opacity: .6; cursor: default; }
+.msg { font-size: 15px; }
+.msg.err { color: #c0392b; }
+.thanks { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 8px; }
+.thanks h2 { font-family: var(--display); margin: 0; font-size: 28px; letter-spacing: -.02em; }
+[hidden] { display: none !important; }
+.back { font: 600 14px var(--body); color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header style="display:grid;gap:14px">
+    <p class="label">Feedback</p>
+    <h1>How was working with rak<em>?</em></h1>
+    <p class="lede">Thank you for working with me. A few honest lines about the collaboration helps me improve, and with your permission I may share a short quote on my media kit.</p>
+  </header>
+
+  <form id="f" novalidate>
+    <div class="field">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="Name" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="brand">Brand or agency</label>
+      <input type="text" id="brand" name="Brand or agency" autocomplete="organization" required>
+    </div>
+    <div class="field">
+      <label for="role">Your role <span class="hint">(optional)</span></label>
+      <input type="text" id="role" name="Role" autocomplete="organization-title" placeholder="e.g. Influencer Marketing Manager">
+    </div>
+    <div class="field">
+      <label for="quote">Your feedback</label>
+      <textarea id="quote" name="Feedback" required placeholder="What was it like working with me? What worked well, and what could be better?"></textarea>
+    </div>
+    <fieldset>
+      <legend>Would you work with me again?</legend>
+      <div class="opts" role="radiogroup">
+        <label><input type="radio" name="Work again" value="Yes, definitely" required><span>Yes, definitely</span></label>
+        <label><input type="radio" name="Work again" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="Work again" value="Not sure"><span>Not sure</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="score">Score out of 5 <span class="hint">(optional, private: only I see this)</span></label>
+      <select id="score" name="Private score">
+        <option value="">Skip</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="ok" name="Permission to quote" value="Yes"><span>You can quote my feedback on rak's media kit, with my name, role and brand.</span></label>
+    <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="_subject" value="New feedback for rak">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <button type="submit" id="go">Send feedback</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="thanks" id="thanks" hidden>
+    <h2>Thank you!</h2>
+    <p>Your feedback is on its way to me. I really appreciate it.</p>
+  </section>
+  <a class="back" href="../mediakit/">&larr; View my media kit</a>
+</main>
+<script>
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.className = 'msg'; msg.textContent = '';
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    go.disabled = true; go.textContent = 'Sending...';
+    try {
+      const body = new FormData(f);
+      if (!document.getElementById('ok').checked) body.set('Permission to quote', 'No');
+      const r = await fetch('https://formsubmit.co/ajax/r44akk@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === 'false') throw new Error('failed');
+      f.hidden = true; document.getElementById('thanks').hidden = false; scrollTo({ top: 0 });
+    } catch (err) {
+      msg.className = 'msg err';
+      msg.textContent = 'Sorry, that did not send. Please try again, or email r44akk@gmail.com.';
+      go.disabled = false; go.textContent = 'Send feedback';
+    }
+  });
+</script>
+</body>
+</html>
