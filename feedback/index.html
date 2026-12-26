@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Thanks for working with rak</title>
+<title>A quick favour | rak</title>
 <meta name="description" content="Share feedback on working with rak (@r44akk).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -62,13 +62,13 @@ button[disabled] { opacity: .6; cursor: default; }
 <main class="wrap">
   <header style="display:grid;gap:14px">
     <p class="label">Feedback</p>
-    <h1>Hey, thanks for working with me<em>!</em></h1>
-    <p class="lede">It really means a lot. If you have a minute, I would love to hear how it went. Share as much or as little as you like, and only the parts you tick are ever shared.</p>
+    <h1>Can I ask you a quick favour<em>?</em></h1>
+    <p class="lede">Working with you was a genuine pleasure, and I had a great time! If you have two minutes, it would mean the world to me to hear how it went. Even one happy line helps. Share as much or as little as you like, and nothing is shared without your ok.</p>
   </header>
 
   <form id="f" novalidate>
     <div class="field">
-      <label for="name">What should I call you?</label>
+      <label for="name">What's your name? 😊</label>
       <input type="text" id="name" name="Name" autocomplete="name" required>
     </div>
     <div class="field">
@@ -80,34 +80,34 @@ button[disabled] { opacity: .6; cursor: default; }
       <input type="text" id="role" name="Role" autocomplete="organization-title" placeholder="e.g. Influencer Marketing Manager">
     </div>
     <div class="field">
-      <label for="quote">How was it working with me? <span class="hint">(a few kind words go a long way, and this is the only part I might quote, if you say it is ok below)</span></label>
-      <textarea id="quote" name="Feedback" required placeholder="What did you enjoy? What stood out?"></textarea>
+      <label for="quote">What was it like working together? <span class="hint">(a few kind words would make my day, and this is the only part I might quote, if you say it is ok below)</span></label>
+      <textarea id="quote" name="Feedback" required placeholder="What went well? What did you enjoy most?"></textarea>
     </div>
     <div class="field">
-      <label for="improve">Is there anything I could do better? <span class="hint">(optional, and just between us, so please be honest. It helps me grow)</span></label>
-      <textarea id="improve" name="Private: how to improve" style="min-height:100px" placeholder="Any tips for next time are very welcome."></textarea>
+      <label for="improve">Anything I could do even better next time? <span class="hint">(optional, and just between us. Honest tips really help me grow, thank you!)</span></label>
+      <textarea id="improve" name="Private: how to improve" style="min-height:100px" placeholder="Any tips are so welcome!"></textarea>
     </div>
     <fieldset>
-      <legend>Would you like to work together again? <span class="hint">(optional, and just between us)</span></legend>
+      <legend>Would you like to team up again? 🙌 <span class="hint">(optional, and just between us)</span></legend>
       <div class="opts" role="radiogroup">
         <label><input type="radio" name="Work again" value="Yes, definitely"><span>Yes, definitely</span></label>
         <label><input type="radio" name="Work again" value="Yes"><span>Yes</span></label>
         <label><input type="radio" name="Work again" value="Not sure"><span>Not sure</span></label>
       </div>
     </fieldset>
-    <label class="check"><input type="checkbox" id="ok" name="Permission to quote" value="Yes"><span>I am happy for rak to share my feedback on his media kit, with my name, role and brand.</span></label>
+    <label class="check"><input type="checkbox" id="ok" name="Permission to quote" value="Yes"><span>Yes, you can share my kind words on your media kit, with my name, role and brand.</span></label>
     <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
     <input type="hidden" name="_subject" value="New feedback for rak">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
-    <p class="hint">A little note on privacy: I only use what you send to get better at what I do, and to quote you if you tick the box above. Anything marked just between us stays with me. If you ever change your mind, just email r44akk@gmail.com and I will remove it.</p>
-    <button type="submit" id="go">Send my feedback</button>
+    <p class="hint">Just so you know: I only use what you send to get better at what I do, and to quote you if you tick the box above. Anything marked just between us stays with me. If you ever change your mind, just email r44akk@gmail.com and I will remove it.</p>
+    <button type="submit" id="go">Send it over 💌</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </form>
 
   <section class="thanks" id="thanks" hidden>
-    <h2>Thank you so much!</h2>
-    <p>Your message is on its way to me. I really appreciate you taking the time, and it was a pleasure working with you.</p>
+    <h2>You are a star, thank you! 🎉</h2>
+    <p>Your message is on its way and it has made my day. Thank you for taking the time. Here is to working together again soon!</p>
   </section>
   <a class="back" href="../mediakit/">&larr; View my media kit</a>
 </main>
@@ -127,8 +127,8 @@ button[disabled] { opacity: .6; cursor: default; }
       f.hidden = true; document.getElementById('thanks').hidden = false; scrollTo({ top: 0 });
     } catch (err) {
       msg.className = 'msg err';
-      msg.textContent = 'Oops, that did not go through. Please try again, or email me at r44akk@gmail.com.';
-      go.disabled = false; go.textContent = 'Send my feedback';
+      msg.textContent = 'Oops, that did not go through. Please try again, or email me at r44akk@gmail.com. Thank you!';
+      go.disabled = false; go.textContent = 'Send it over 💌';
     }
   });
 </script>
