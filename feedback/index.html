@@ -80,13 +80,17 @@ button[disabled] { opacity: .6; cursor: default; }
       <input type="text" id="role" name="Role" autocomplete="organization-title" placeholder="e.g. Influencer Marketing Manager">
     </div>
     <div class="field">
-      <label for="quote">Your feedback</label>
+      <label for="quote">Your feedback <span class="hint">(this is the part I may quote, if you tick the box below)</span></label>
       <textarea id="quote" name="Feedback" required placeholder="What was it like working with me? What worked well, and what could be better?"></textarea>
     </div>
+    <div class="field">
+      <label for="improve">Anything I could improve? <span class="hint">(optional, private: only I see this, so be as honest as you like)</span></label>
+      <textarea id="improve" name="Private: how to improve" style="min-height:100px" placeholder="Honest thoughts on how I can get better to work with."></textarea>
+    </div>
     <fieldset>
-      <legend>Would you work with me again?</legend>
+      <legend>Would you work with me again? <span class="hint">(optional, private: only I see this)</span></legend>
       <div class="opts" role="radiogroup">
-        <label><input type="radio" name="Work again" value="Yes, definitely" required><span>Yes, definitely</span></label>
+        <label><input type="radio" name="Work again" value="Yes, definitely"><span>Yes, definitely</span></label>
         <label><input type="radio" name="Work again" value="Yes"><span>Yes</span></label>
         <label><input type="radio" name="Work again" value="Not sure"><span>Not sure</span></label>
       </div>
