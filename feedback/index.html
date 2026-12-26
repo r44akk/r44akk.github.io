@@ -112,6 +112,8 @@ button[disabled] { opacity: .6; cursor: default; }
   <a class="back" href="../mediakit/">&larr; View my media kit</a>
 </main>
 <script>
+  // Google Sheet tracker: paste the Apps Script web app URL here to also log each answer to the sheet
+  const SHEET_URL = '';
   const f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -121,6 +123,10 @@ button[disabled] { opacity: .6; cursor: default; }
     try {
       const body = new FormData(f);
       if (!document.getElementById('ok').checked) body.set('Permission to quote', 'No');
+      if (SHEET_URL) {
+        const params = new URLSearchParams(); body.forEach((v, k) => { if (!k.startsWith('_')) params.append(k, v); });
+        fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: params }).catch(() => {});
+      }
       const r = await fetch('https://formsubmit.co/ajax/r44akk@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.success === 'false') throw new Error('failed');
