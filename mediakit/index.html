@@ -82,6 +82,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--volt); outline-
 
 /* Pointer to the contact box at the bottom */
 .reach { justify-self: start; font: 600 14px var(--body); color: var(--fg); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; }
+.proof{margin:-8px 0 0;font-size:14px;color:var(--muted);text-align:center}.proof b{color:var(--fg)}
+.sticky{display:none}
+@media(max-width:760px){.sticky{display:block;position:fixed;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:20;text-align:center;font:700 15px var(--body);background:var(--fg);color:var(--bg);border-radius:999px;padding:13px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.25)}body{padding-bottom:84px}}
+@media print{.sticky{display:none!important}}
 .reach:hover { border-color: var(--fg); }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -346,6 +350,7 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     <div class="stat hot" role="listitem"><b>41K</b><span class="label">Avg views / post</span></div>
     <div class="stat hot" role="listitem"><b>322K</b><span class="label">Top video views</span></div>
   </div>
+  <p class="proof">My average post reaches about <b>1.8&times;</b> my follower count, so your product is seen well beyond my followers.</p>
 
   <section>
     <header>
@@ -367,14 +372,6 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
       <div class="brands">
         <span>Ralph Lauren</span><span>Ibrahim Al Qurashi</span><span>Gtech</span><span>COS</span><span>Tesla</span><span>Apple</span>
       </div>
-    </div>
-    <div class="also">
-      <p class="label">Agencies worked with</p>
-      <div class="brands"><span>Buttermilk</span><span>Summer</span><span>B. The Agency</span><span>Creator Hero</span></div>
-    </div>
-    <div class="also">
-      <p class="label">Categories I'm open to</p>
-      <div class="brands"><span>Fashion &amp; clothing</span><span>Travel &amp; hospitality</span><span>Personal finance &amp; tech</span><span>EV &amp; cars</span><span>Fragrance &amp; grooming</span><span>Home &amp; lifestyle</span></div>
     </div>
   </section>
 
@@ -404,6 +401,28 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
         <h3>Travel &amp; money</h3>
         <p>Travel vlogs, staycations, tech deals and money-saving finds. Think "top 3 credit cards you need in 2026" (21.6K), "travel wrapped 2026" (12.1K) and how I got a MacBook Pro for $650 off.</p>
       </article>
+    </div>
+  </section>
+
+  <section class="aud" aria-label="Audience">
+    <div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Audience breakdown chart">
+        <circle class="track" cx="21" cy="21" r="15.915" fill="none" stroke-width="5"></circle>
+        <g class="segs" transform="rotate(-90 21 21)"></g>
+      </svg>
+      <div class="donut-c"><b id="dN">65%</b><span id="dL">Male</span></div>
+    </div>
+    <div class="aud-side">
+      <p class="label">My audience <span class="aud-src">&middot; TikTok Analytics, Dec 2026</span></p>
+      <div class="aud-tabs" role="tablist">
+        <button type="button" role="tab" data-k="gender" aria-selected="true">Gender</button>
+        <button type="button" role="tab" data-k="age" aria-selected="false">Age</button>
+        <button type="button" role="tab" data-k="loc" aria-selected="false">Location</button>
+      </div>
+      <ul class="aud-legend" id="dLegend">
+        <li><i style="--c:var(--volt)"></i>Male<b>65%</b></li>
+        <li><i style="--c:var(--tan)"></i>Female<b>35%</b></li>
+      </ul>
     </div>
   </section>
 
@@ -462,39 +481,14 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
   <section>
     <header>
       <p class="label">Proof</p>
-      <h2>Top performing posts</h2>
+      <h2>More top performers</h2>
     </header>
     <ol class="posts">
-      <li><a href="https://www.tiktok.com/@r44akk/video/7693261060719004950" target="_blank" rel="noopener"><span class="v">322.3K</span><span class="t">Why I chose my Tesla Model 3</span><span class="tag">EV</span></a></li>
-      <li><a href="https://www.tiktok.com/@r44akk/video/7689878314516794646" target="_blank" rel="noopener"><span class="v">258.2K</span><span class="t">Is an EV worth it if you can't charge at home?</span><span class="tag">EV</span></a></li>
       <li><a href="https://www.tiktok.com/@r44akk/video/7695452420230581506" target="_blank" rel="noopener"><span class="v">134.9K</span><span class="t">London and back for £3.50?</span><span class="tag">EV</span></a></li>
       <li><a href="https://www.tiktok.com/@r44akk/video/7691766747837320470" target="_blank" rel="noopener"><span class="v">98.8K</span><span class="t">The home charger hack every EV owner needs</span><span class="tag">EV</span></a></li>
-      <li><a href="https://www.tiktok.com/@r44akk/video/7694728852211272982" target="_blank" rel="noopener"><span class="v">36.4K</span><span class="t">Ibrahim Al Qurashi tobacco set</span><span class="tag">Fragrance</span></a></li>
-      <li><a href="https://www.tiktok.com/@r44akk/video/7692104486214487318" target="_blank" rel="noopener"><span class="v">36.2K</span><span class="t">Ralph Lauren leather jacket</span><span class="tag">Fashion</span></a></li>
     </ol>
   </section>
 
-  <section class="aud" aria-label="Audience">
-    <div class="donut-wrap">
-      <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Audience breakdown chart">
-        <circle class="track" cx="21" cy="21" r="15.915" fill="none" stroke-width="5"></circle>
-        <g class="segs" transform="rotate(-90 21 21)"></g>
-      </svg>
-      <div class="donut-c"><b id="dN">65%</b><span id="dL">Male</span></div>
-    </div>
-    <div class="aud-side">
-      <p class="label">My audience <span class="aud-src">&middot; TikTok Analytics, Dec 2026</span></p>
-      <div class="aud-tabs" role="tablist">
-        <button type="button" role="tab" data-k="gender" aria-selected="true">Gender</button>
-        <button type="button" role="tab" data-k="age" aria-selected="false">Age</button>
-        <button type="button" role="tab" data-k="loc" aria-selected="false">Location</button>
-      </div>
-      <ul class="aud-legend" id="dLegend">
-        <li><i style="--c:var(--volt)"></i>Male<b>65%</b></li>
-        <li><i style="--c:var(--tan)"></i>Female<b>35%</b></li>
-      </ul>
-    </div>
-  </section>
 
   <section id="quotes" hidden>
     <header>
@@ -514,8 +508,14 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
       <div><h3>Integrated mention</h3><p>Your product woven naturally into a review, outfit or day-in-the-life video.</p></div>
       <div><h3>Series &amp; usage rights</h3><p>Multi-video campaigns, long-term ambassadorships, and licensing my content for your ads.</p></div>
     </div>
+    <div class="also">
+      <p class="label">Categories I'm open to</p>
+      <div class="brands"><span>Fashion &amp; clothing</span><span>Travel &amp; hospitality</span><span>Personal finance &amp; tech</span><span>EV &amp; cars</span><span>Fragrance &amp; grooming</span><span>Home &amp; lifestyle</span></div>
+    </div>
     <p class="note">Quick turnarounds, usage rights and Spark Ads available on request. Rates on request. All partnerships are clearly marked #ad in line with UK ASA guidelines.</p>
   </section>
+
+  <a class="sticky" href="#contact">Work with me</a>
 
   <footer class="contact" id="contact">
     <p class="label">Let's work together</p>
