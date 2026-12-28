@@ -259,14 +259,27 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .quote figcaption { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
 .quote figcaption b { color: var(--fg); font-weight: 600; }
 
-.aud { gap: 8px; }
+.aud { display: flex; align-items: center; gap: 20px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; width: fit-content; max-width: 100%; }
+.donut-wrap { position: relative; width: 96px; height: 96px; flex: none; }
+.donut { width: 100%; height: 100%; display: block; }
+.donut .track { stroke: var(--line); }
+.donut .segs circle { fill: none; stroke-width: 5; transition: stroke-dasharray .9s cubic-bezier(.2,.7,.2,1), stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1); }
+.donut-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.1; pointer-events: none; }
+.donut-c b { font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.donut-c span { font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+@media (min-width: 641px) { .aud { margin-left: auto; } }
+.aud-side { display: grid; gap: 8px; min-width: 0; }
 .aud .label { margin: 0; }
 .aud-src { text-transform: none; letter-spacing: 0; }
-.aud-chips span { padding: 6px 12px; font-size: 13.5px; }
-@media (max-width: 480px) { .aud-chips { gap: 6px; } .aud-chips span { padding: 5px 9px; font-size: 12px; white-space: nowrap; } }
-.aud-chips b { font-family: var(--display); font-weight: 700; margin-right: 2px; }
-.aud-more summary { cursor: pointer; font-size: 13px; color: var(--muted); width: fit-content; }
-.aud-more .note { font-size: 12.5px; margin-top: 6px; }
+.aud-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.aud-tabs button { font: 600 12px var(--body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; transition: color .2s, background-color .2s, border-color .2s; }
+.aud-tabs button[aria-selected="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+@media (hover: hover) { .aud-tabs button:hover { border-color: var(--fg); color: var(--fg); } .aud-tabs button[aria-selected="true"]:hover { color: var(--bg); } }
+.aud-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13px; }
+.aud-legend li { display: flex; align-items: center; gap: 8px; }
+.aud-legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+.aud-legend b { margin-left: auto; padding-left: 14px; font-family: var(--display); font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .aud { gap: 14px; padding: 12px 14px; } .donut-wrap { width: 84px; height: 84px; } .donut-c b { font-size: 15px; } .aud-src { display: none; } .aud { width: 100%; } }
 /* Motion: kept minimal (opacity/transform only), off for reduced-motion */
 section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 560px; }
 .pillar, .logo, .reel .frame, .posts a, .reach, .send, .back, .save, .brands span { transition: border-color .2s ease, background-color .25s ease, color .2s ease, filter .2s ease, transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
@@ -311,15 +324,26 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     <div class="stat hot" role="listitem"><b>322K</b><span class="label">Top video views</span></div>
   </div>
 
-  <section class="aud">
-    <p class="label">My audience <span class="aud-src">&middot; TikTok Analytics, Dec 2026</span></p>
-    <div class="brands aud-chips">
-      <span><b>85%</b> aged 18&ndash;34</span><span><b>65%</b> male</span><span><b>35%</b> UK</span><span><b>7%</b> US</span>
+  <section class="aud" aria-label="Audience">
+    <div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Audience breakdown chart">
+        <circle class="track" cx="21" cy="21" r="15.915" fill="none" stroke-width="5"></circle>
+        <g class="segs" transform="rotate(-90 21 21)"></g>
+      </svg>
+      <div class="donut-c"><b id="dN">65%</b><span id="dL">Male</span></div>
     </div>
-    <details class="aud-more">
-      <summary>Full breakdown</summary>
-      <p class="note">Age 18&ndash;24 42.7%, 25&ndash;34 42.1%, 35&ndash;44 7.7%. Gender 65% male, 35% female. Top locations: UK 35.1%, US 7.3%, Algeria 2.0%, Egypt 2.0%, South Africa 1.9%.</p>
-    </details>
+    <div class="aud-side">
+      <p class="label">My audience <span class="aud-src">&middot; TikTok Analytics, Dec 2026</span></p>
+      <div class="aud-tabs" role="tablist">
+        <button type="button" role="tab" data-k="gender" aria-selected="true">Gender</button>
+        <button type="button" role="tab" data-k="age" aria-selected="false">Age</button>
+        <button type="button" role="tab" data-k="loc" aria-selected="false">Location</button>
+      </div>
+      <ul class="aud-legend" id="dLegend">
+        <li><i style="--c:var(--volt)"></i>Male<b>65%</b></li>
+        <li><i style="--c:var(--tan)"></i>Female<b>35%</b></li>
+      </ul>
+    </div>
   </section>
 
   <section>
@@ -539,6 +563,43 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     next.addEventListener('click', function () { row.scrollBy({ left: step() * 2, behavior: 'smooth' }); });
     row.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
     window.addEventListener('resize', sync); sync();
+  })();
+  (function () {
+    var D = {
+      gender: [['Male', 65, 'var(--volt)'], ['Female', 35, 'var(--tan)']],
+      age: [['18\u201324', 42.7, 'var(--volt)'], ['25\u201334', 42.1, 'var(--tan)'], ['35+', 15.2, 'var(--muted)']],
+      loc: [['UK', 35.1, 'var(--volt)'], ['US', 7.3, 'var(--tan)'], ['Other', 57.6, 'var(--muted)']]
+    };
+    var segs = document.querySelector('.donut .segs'), leg = document.getElementById('dLegend'), n = document.getElementById('dN'), l = document.getElementById('dL');
+    var tabs = document.querySelectorAll('.aud-tabs button'), NS = 'http://www.w3.org/2000/svg', started = false, key = 'gender';
+    if (!segs || !leg) return;
+    function fmt(v) { return (v % 1 ? v.toFixed(1) : v) + '%'; }
+    function draw(k, animate) {
+      var rows = D[k], acc = 0, existing = segs.children;
+      leg.textContent = '';
+      rows.forEach(function (r, i) {
+        var c = existing[i];
+        if (!c) { c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', 21); c.setAttribute('cy', 21); c.setAttribute('r', 15.915); c.style.stroke = r[2]; c.style.strokeDasharray = '0 100'; segs.appendChild(c); }
+        c.style.stroke = r[2];
+        var gap = rows.length > 1 ? 0.8 : 0, len = Math.max(r[1] - gap, 0.1);
+        var off = -acc; var apply = function () { c.style.strokeDasharray = len + ' ' + (100 - len); c.style.strokeDashoffset = off; };
+        if (animate) { requestAnimationFrame(function () { requestAnimationFrame(apply); }); } else { apply(); }
+        acc += r[1];
+        var li = document.createElement('li'), dot = document.createElement('i'), b = document.createElement('b');
+        dot.style.setProperty('--c', r[2]); b.textContent = fmt(r[1]);
+        li.append(dot, document.createTextNode(r[0]), b); leg.appendChild(li);
+      });
+      while (segs.children.length > rows.length) segs.removeChild(segs.lastChild);
+      n.textContent = fmt(rows[0][1]); l.textContent = rows[0][0];
+    }
+    function start() { if (started) return; started = true; Array.prototype.forEach.call(segs.children, function (c) { c.style.strokeDasharray = '0 100'; }); draw(key, true); }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { key = t.dataset.k; tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); }); started = true; draw(key, true); }); });
+    draw(key, false);
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      Array.prototype.forEach.call(segs.children, function (c) { c.style.strokeDasharray = '0 100'; });
+      var io2 = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { start(); io2.disconnect(); } }, { threshold: 0.4 });
+      io2.observe(document.querySelector('.aud'));
+    }
   })();
   document.getElementById('save').addEventListener('click', () => window.print());
 </script>
