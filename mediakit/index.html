@@ -626,6 +626,8 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     }
   })();
   document.getElementById('save').addEventListener('click', () => window.print());
+
+(function(){try{var c=document.getElementById('contact'),b=document.querySelector('.sticky');if(!c||!b||!('IntersectionObserver' in window))return;b.style.transition='opacity .25s ease';new IntersectionObserver(function(e){var on=e[0].isIntersecting;b.style.opacity=on?'0':'1';b.style.pointerEvents=on?'none':'auto'}).observe(c)}catch(e){}})();
 </script>
 </body>
 </html>
