@@ -186,6 +186,16 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .logos li:hover .logo img { opacity: 1; }
 .res { font-size: 13px; line-height: 1.4; color: var(--muted); }
 .kind { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 761px) {
+  .slidehead { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+  .slidehead .reel-nav { display: flex; gap: 8px; }
+  .slidehead .reel-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; transition: border-color .2s, opacity .2s, transform .2s; }
+  .slidehead .reel-nav button:hover:not(:disabled) { border-color: var(--fg); }
+  .slidehead .reel-nav button:disabled { opacity: .35; cursor: default; }
+  .logos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .logos::-webkit-scrollbar { display: none; }
+  .logos li { flex: 0 0 calc((100% - 36px) / 4); scroll-snap-align: start; align-content: start; }
+}
 .also { display: grid; gap: 12px; }
 .also .brands span { font-size: 14px; padding: 6px 14px; }
 @media (max-width: 760px) {
@@ -352,9 +362,15 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     <div class="stat hot" role="listitem"><b>322K</b><span class="label">Top video views</span></div>
   </div>
   <section>
-    <header>
-      <p class="label">Partners <span class="swipe-hint">&middot; swipe &rarr;</span></p>
-      <h2>Brands I've worked with</h2>
+    <header class="slidehead">
+      <div>
+        <p class="label">Partners <span class="swipe-hint">&middot; swipe &rarr;</span></p>
+        <h2>Brands I've worked with</h2>
+      </div>
+      <div class="reel-nav" aria-label="Scroll brands">
+        <button type="button" id="logoPrev" aria-label="Previous brands">&larr;</button>
+        <button type="button" id="logoNext" aria-label="Next brands">&rarr;</button>
+      </div>
     </header>
     <ul class="logos">
       <li><span class="logo"><img loading="lazy" decoding="async" src="logos/versace.svg" alt="Versace" width="190" height="34"></span><span class="kind">Luxury fashion</span><span class="res">Eros Najim video boosted as a brand Spark Ad</span></li>
@@ -589,6 +605,16 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     function sync() { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; }
     prev.addEventListener('click', function () { row.scrollBy({ left: -step() * 2, behavior: 'smooth' }); });
     next.addEventListener('click', function () { row.scrollBy({ left: step() * 2, behavior: 'smooth' }); });
+    row.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync); sync();
+  })();
+  (function () {
+    var row = document.querySelector('.logos'), prev = document.getElementById('logoPrev'), next = document.getElementById('logoNext');
+    if (!row || !prev || !next) return;
+    function sync() { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; }
+    function step() { return row.clientWidth + 12; }
+    prev.addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { row.scrollBy({ left: step(), behavior: 'smooth' }); });
     row.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
     window.addEventListener('resize', sync); sync();
   })();
