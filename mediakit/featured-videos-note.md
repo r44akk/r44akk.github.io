@@ -10,3 +10,4 @@ Order as shown in "Watch my work" (id, title, caption):
 
 Added on top (first): 7722527143585991975 Top 3 credit cards you need in 2026 (Finance) - 21.6K views
 7722243292859092246 COS winter haul (Fashion) - 10.2K views (second, after credit cards)
+7719589383015304470 3 must haves in every guy wardrobe (Fashion) - 13.3K views (third, after COS)
