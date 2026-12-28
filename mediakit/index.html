@@ -80,6 +80,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--volt); outline-
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 28%; border-radius: 50%; border: 1px solid var(--line); background: #0b0b0d; box-shadow: 0 0 0 3px color-mix(in srgb, var(--volt) 7%, transparent), 0 0 26px 3px color-mix(in srgb, var(--volt) 20%, transparent); }
 @keyframes glow { 0%,100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--volt) 6%, transparent), 0 0 22px 2px color-mix(in srgb, var(--volt) 15%, transparent); } 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--volt) 14%, transparent), 0 0 36px 7px color-mix(in srgb, var(--volt) 36%, transparent); } }
 @media (prefers-reduced-motion: no-preference) { .portrait img { animation: glow 5s ease-in-out infinite; } }
+.portrait img { transition: box-shadow .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+.portrait a:focus-visible img { animation: none; transform: scale(1.04); box-shadow: 0 0 0 4px color-mix(in srgb, var(--volt) 22%, transparent), 0 0 48px 12px color-mix(in srgb, var(--volt) 55%, transparent); }
+@media (hover: hover) { .portrait a:hover img { animation: none; transform: scale(1.04); box-shadow: 0 0 0 4px color-mix(in srgb, var(--volt) 22%, transparent), 0 0 48px 12px color-mix(in srgb, var(--volt) 55%, transparent); } }
 @media (min-width: 640px) { .namerow { gap: 28px; } .portrait { width: 132px; } }
 
 /* Pointer to the contact box at the bottom */
