@@ -87,6 +87,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--volt); outline-
 .proof{margin:-8px 0 0;font-size:14px;color:var(--muted);text-align:center}.proof b{color:var(--fg)}
 .sticky{display:none}
 @media(max-width:760px){.sticky{display:block;position:fixed;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:20;text-align:center;font:700 15px var(--body);background:var(--fg);color:var(--bg);border-radius:999px;padding:13px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.25)}body{padding-bottom:84px}}
+@media (pointer: coarse){.aud-tabs button{padding:9px 14px}.contact a:not(.send){display:inline-block;padding:8px 0}}
 @media print{.sticky{display:none!important}.portrait img{box-shadow:none!important;animation:none!important}}
 .brands .bl svg{height:18px;width:auto;min-width:18px;fill:currentColor;display:block}.brands .bl svg.wide{height:11px;min-width:0}.brands .bl img.rl{height:22px}.brands .bl img.tall{height:30px}.brands .bl img{height:15px;width:auto;filter:var(--logo);display:block}.brands .bl{display:inline-flex;align-items:center}
 .reach:hover { border-color: var(--fg); }
@@ -191,10 +192,11 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .xwrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
 .xwrap > .xin { overflow: hidden; min-height: 0; opacity: 0; transform: translateY(-6px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
 .xwrap.open { grid-template-rows: 1fr; }
+.xwrap:not(.open) + .more { margin-top: -10px; }
 .xwrap.open > .xin { opacity: 1; transform: none; }
 .xwrap .logos { padding-top: 24px; }
 @media (prefers-reduced-motion: reduce) { .xwrap, .xwrap > .xin { transition: none; } }
-.more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; font: 600 14px var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; cursor: pointer; transition: border-color .2s; }
+.more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; font: 600 14px var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; cursor: pointer; transition: border-color .2s, margin-top .45s cubic-bezier(.2,.7,.2,1); }
 .more:hover { border-color: var(--fg); }
 .more span { display: inline-block; transition: transform .25s ease; }
 .more[aria-expanded="true"] span { transform: rotate(180deg); }
