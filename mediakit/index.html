@@ -259,6 +259,15 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .quote figcaption { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
 .quote figcaption b { color: var(--fg); font-weight: 600; }
 
+.aud { gap: 10px; }
+.aud .stats { margin: 0; }
+.aud .stat { padding: 10px 12px 10px 0; }
+.aud .stat + .stat { padding-left: 14px; }
+.aud .stat b { font-size: clamp(22px, 3.6vw, 30px); }
+.aud .stat .label { font-size: 10.5px; }
+.aud .note { font-size: 12.5px; }
+.aud-src { text-transform: none; letter-spacing: 0; }
+@media (max-width: 640px) { .aud .stats { grid-template-columns: repeat(4, 1fr); } .aud .stat { padding: 8px 6px 8px 0; } .aud .stat + .stat { padding-left: 8px; border-left: 1px solid var(--line); } .aud .stat:nth-child(n+3) { border-top: 0; } .aud .stat .label { font-size: 9.5px; letter-spacing: .03em; } .aud .stat b { font-size: 22px; } }
 /* Motion: kept minimal (opacity/transform only), off for reduced-motion */
 section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 560px; }
 .pillar, .logo, .reel .frame, .posts a, .reach, .send, .back, .save, .brands span { transition: border-color .2s ease, background-color .25s ease, color .2s ease, filter .2s ease, transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
@@ -303,18 +312,15 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     <div class="stat hot" role="listitem"><b>322K</b><span class="label">Top video views</span></div>
   </div>
 
-  <section>
-    <header>
-      <p class="label">Who watches</p>
-      <h2>My audience</h2>
-    </header>
+  <section class="aud">
+    <p class="label">My audience <span class="aud-src">&middot; TikTok Analytics, Dec 2026</span></p>
     <div class="stats" role="list">
       <div class="stat" role="listitem"><b>85%</b><span class="label">Aged 18&ndash;34</span></div>
       <div class="stat" role="listitem"><b>65%</b><span class="label">Male</span></div>
-      <div class="stat" role="listitem"><b>35%</b><span class="label">UK followers</span></div>
-      <div class="stat" role="listitem"><b>7%</b><span class="label">US followers</span></div>
+      <div class="stat" role="listitem"><b>35%</b><span class="label">UK</span></div>
+      <div class="stat" role="listitem"><b>7%</b><span class="label">US</span></div>
     </div>
-    <p class="note">Age: 18&ndash;24 42.7%, 25&ndash;34 42.1%, 35&ndash;44 7.7%. Gender: 65% male, 35% female. Top locations: UK 35.1%, US 7.3%, Algeria 2.0%, Egypt 2.0%, South Africa 1.9%. Source: TikTok Analytics, December 2026.</p>
+    <p class="note">Age 18&ndash;24 42.7%, 25&ndash;34 42.1%. Gender 65% male, 35% female. Top locations: UK 35.1%, US 7.3%, Algeria 2.0%, Egypt 2.0%, South Africa 1.9%.</p>
   </section>
 
   <section>
