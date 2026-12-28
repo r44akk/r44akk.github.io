@@ -588,11 +588,14 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     };
     try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
   });
-  // Testimonials: add approved quotes here, e.g. { text: "Great to work with.", name: "Jo Smith", role: "Marketing Manager", brand: "Brand" }
-  const QUOTES = [];
-  if (QUOTES.length) {
-    const list = document.getElementById('quoteList');
-    QUOTES.forEach(q => {
+  // Testimonials: approved feedback is read live from a published Google Sheet tab (CSV link below).
+  // Only rows you mark as approved in the sheet reach that tab, so nothing goes public without your OK.
+  const QUOTES = [];                 // optional hand-written quotes: { text, name, role, brand }
+  const QUOTES_CSV_URL = '';         // paste the "Publish to web" CSV link of the Public tab here
+  function renderQuotes(items) {
+    if (!items.length) return;
+    const list = document.getElementById('quoteList'); list.textContent = '';
+    items.forEach(q => {
       const fig = document.createElement('figure'); fig.className = 'quote';
       const bq = document.createElement('blockquote'); bq.textContent = '\u201c' + q.text + '\u201d';
       const cap = document.createElement('figcaption');
@@ -601,6 +604,26 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
       cap.append(b, sub); fig.append(bq, cap); list.append(fig);
     });
     document.getElementById('quotes').hidden = false;
+  }
+  function parseCSV(t) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  renderQuotes(QUOTES);
+  if (QUOTES_CSV_URL) {
+    fetch(QUOTES_CSV_URL, { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+      const rows = parseCSV(t); rows.shift();   // first row = headers: Name, Brand or agency, Role, Feedback
+      renderQuotes(QUOTES.concat(rows.filter(r => r[3] && r[3].trim()).map(r => ({ name: (r[0] || '').trim(), brand: (r[1] || '').trim(), role: (r[2] || '').trim(), text: r[3].trim() }))));
+    }).catch(() => {});
   }
 
   // Scroll reveal with light stagger (CSS only hides when .js is set and motion is allowed)
