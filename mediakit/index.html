@@ -267,7 +267,6 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .donut-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.1; pointer-events: none; }
 .donut-c b { font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
 .donut-c span { font-family: var(--mono); font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
-@media (min-width: 641px) { .aud { margin-left: auto; } }
 .aud-side { display: grid; gap: 8px; min-width: 0; }
 .aud .label { margin: 0; }
 .aud-src { text-transform: none; letter-spacing: 0; }
@@ -324,27 +323,6 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     <div class="stat hot" role="listitem"><b>322K</b><span class="label">Top video views</span></div>
   </div>
 
-  <section class="aud" aria-label="Audience">
-    <div class="donut-wrap">
-      <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Audience breakdown chart">
-        <circle class="track" cx="21" cy="21" r="15.915" fill="none" stroke-width="5"></circle>
-        <g class="segs" transform="rotate(-90 21 21)"></g>
-      </svg>
-      <div class="donut-c"><b id="dN">65%</b><span id="dL">Male</span></div>
-    </div>
-    <div class="aud-side">
-      <p class="label">My audience <span class="aud-src">&middot; TikTok Analytics, Dec 2026</span></p>
-      <div class="aud-tabs" role="tablist">
-        <button type="button" role="tab" data-k="gender" aria-selected="true">Gender</button>
-        <button type="button" role="tab" data-k="age" aria-selected="false">Age</button>
-        <button type="button" role="tab" data-k="loc" aria-selected="false">Location</button>
-      </div>
-      <ul class="aud-legend" id="dLegend">
-        <li><i style="--c:var(--volt)"></i>Male<b>65%</b></li>
-        <li><i style="--c:var(--tan)"></i>Female<b>35%</b></li>
-      </ul>
-    </div>
-  </section>
 
   <section>
     <header>
@@ -470,6 +448,28 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     <div class="also">
       <p class="label">Categories I'm open to</p>
       <div class="brands"><span>Fashion &amp; clothing</span><span>Travel &amp; hospitality</span><span>Personal finance &amp; tech</span><span>EV &amp; cars</span><span>Fragrance &amp; grooming</span><span>Home &amp; lifestyle</span></div>
+    </div>
+  </section>
+
+  <section class="aud" aria-label="Audience">
+    <div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Audience breakdown chart">
+        <circle class="track" cx="21" cy="21" r="15.915" fill="none" stroke-width="5"></circle>
+        <g class="segs" transform="rotate(-90 21 21)"></g>
+      </svg>
+      <div class="donut-c"><b id="dN">65%</b><span id="dL">Male</span></div>
+    </div>
+    <div class="aud-side">
+      <p class="label">My audience <span class="aud-src">&middot; TikTok Analytics, Dec 2026</span></p>
+      <div class="aud-tabs" role="tablist">
+        <button type="button" role="tab" data-k="gender" aria-selected="true">Gender</button>
+        <button type="button" role="tab" data-k="age" aria-selected="false">Age</button>
+        <button type="button" role="tab" data-k="loc" aria-selected="false">Location</button>
+      </div>
+      <ul class="aud-legend" id="dLegend">
+        <li><i style="--c:var(--volt)"></i>Male<b>65%</b></li>
+        <li><i style="--c:var(--tan)"></i>Female<b>35%</b></li>
+      </ul>
     </div>
   </section>
 
