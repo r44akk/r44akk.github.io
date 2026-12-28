@@ -128,6 +128,18 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .reel .v { font-family: var(--mono); font-size: 12px; color: var(--volt); }
 .note a { color: var(--fg); font-weight: 600; text-underline-offset: 3px; }
 .swipe-hint { display: none; }
+.reel-nav { display: none; }
+@media (min-width: 861px) {
+  /* Desktop: one scrollable row so the videos don't take much vertical space */
+  .reels { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth; overscroll-behavior-x: contain; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .reel { flex: 0 0 calc((100% - 64px) / 5); scroll-snap-align: start; }
+  .watch > header { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+  .reel-nav { display: flex; gap: 8px; }
+  .reel-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; transition: border-color .2s, opacity .2s, transform .2s; }
+  .reel-nav button:hover:not(:disabled) { border-color: var(--fg); }
+  .reel-nav button:active:not(:disabled) { transform: scale(.94); }
+  .reel-nav button:disabled { opacity: .35; cursor: default; }
+}
 @media (max-width: 860px) {
   /* Swipeable row on phones and tablets */
   .reels {
@@ -321,8 +333,14 @@ a, button { touch-action: manipulation; }
 
   <section class="watch">
     <header>
-      <p class="label">Portfolio <span class="swipe-hint">· swipe &rarr;</span></p>
-      <h2>Watch my work</h2>
+      <div>
+        <p class="label">Portfolio <span class="swipe-hint">· swipe &rarr;</span></p>
+        <h2>Watch my work</h2>
+      </div>
+      <div class="reel-nav" aria-label="Scroll videos">
+        <button type="button" id="reelPrev" aria-label="Previous videos">&larr;</button>
+        <button type="button" id="reelNext" aria-label="Next videos">&rarr;</button>
+      </div>
     </header>
     <div class="reels">
       <figure class="reel">
@@ -491,6 +509,16 @@ a, button { touch-action: manipulation; }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     els.forEach(function (el) { io.observe(el); });
     window.addEventListener('beforeprint', function () { els.forEach(function (el) { el.classList.add('in'); }); });
+  })();
+  (function () {
+    var row = document.querySelector('.reels'), prev = document.getElementById('reelPrev'), next = document.getElementById('reelNext');
+    if (!row || !prev || !next) return;
+    function step() { var r = row.querySelector('.reel'); return r ? r.getBoundingClientRect().width + 16 : 240; }
+    function sync() { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; }
+    prev.addEventListener('click', function () { row.scrollBy({ left: -step() * 2, behavior: 'smooth' }); });
+    next.addEventListener('click', function () { row.scrollBy({ left: step() * 2, behavior: 'smooth' }); });
+    row.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync); sync();
   })();
   document.getElementById('save').addEventListener('click', () => window.print());
 </script>
