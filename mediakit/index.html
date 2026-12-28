@@ -186,17 +186,12 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .logos li:hover .logo img { opacity: 1; }
 .res { font-size: 13px; line-height: 1.4; color: var(--muted); }
 .kind { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-@media (min-width: 761px) {
-  .slidehead { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
-  .slidehead .reel-nav { display: flex; gap: 8px; }
-  .slidehead .reel-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; transition: border-color .2s, opacity .2s, transform .2s; }
-  .slidehead .reel-nav button:hover:not(:disabled) { border-color: var(--fg); }
-  .slidehead .reel-nav button:disabled { opacity: .35; cursor: default; }
-  .logos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .logos::-webkit-scrollbar { display: none; }
-  .logos li { flex: 0 0 calc((100% - 36px) / 4); scroll-snap-align: start; align-content: start; }
-}
-.more { display: none; }
+.logos:not(.open) li:nth-child(n+5) { display: none; }
+.more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; font: 600 14px var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; cursor: pointer; transition: border-color .2s; }
+.more:hover { border-color: var(--fg); }
+.more span { display: inline-block; transition: transform .25s ease; }
+.more[aria-expanded="true"] span { transform: rotate(180deg); }
+@media (min-width: 761px) { .more { width: auto; margin-inline: auto; padding-inline: 28px; } }
 @media (max-width: 760px) {
   .logos { display: grid !important; grid-template-columns: 1fr 1fr; gap: 20px 12px; overflow: visible !important; margin-inline: 0 !important; padding-inline: 0 !important; }
   .logos li { flex: none; min-width: 0; }
@@ -375,10 +370,6 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
       <div>
         <p class="label">Partners</p>
         <h2>Brands I've worked with</h2>
-      </div>
-      <div class="reel-nav" aria-label="Scroll brands">
-        <button type="button" id="logoPrev" aria-label="Previous brands">&larr;</button>
-        <button type="button" id="logoNext" aria-label="Next brands">&rarr;</button>
       </div>
     </header>
     <ul class="logos" id="logoList">
@@ -615,16 +606,6 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
     function sync() { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; }
     prev.addEventListener('click', function () { row.scrollBy({ left: -step() * 2, behavior: 'smooth' }); });
     next.addEventListener('click', function () { row.scrollBy({ left: step() * 2, behavior: 'smooth' }); });
-    row.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
-    window.addEventListener('resize', sync); sync();
-  })();
-  (function () {
-    var row = document.querySelector('.logos'), prev = document.getElementById('logoPrev'), next = document.getElementById('logoNext');
-    if (!row || !prev || !next) return;
-    function sync() { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4; }
-    function step() { return row.clientWidth + 12; }
-    prev.addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    next.addEventListener('click', function () { row.scrollBy({ left: step(), behavior: 'smooth' }); });
     row.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
     window.addEventListener('resize', sync); sync();
   })();
