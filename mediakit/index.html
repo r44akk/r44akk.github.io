@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://r44akk.github.io/mediakit/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("js")}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: one column "spec sheet" — big stat strip, pillars, proof (top posts), offer, contact */
@@ -224,6 +226,43 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .quote blockquote { margin: 0; font-size: 17px; line-height: 1.5; }
 .quote figcaption { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
 .quote figcaption b { color: var(--fg); font-weight: 600; }
+
+/* Motion: subtle, GPU-friendly (opacity/transform only), off for reduced-motion */
+section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+.pillar, .logo, .reel .frame, .posts a, .reach, .send, .back, .save { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .2s ease, background-color .2s ease, color .2s ease, filter .2s ease; }
+@media (hover: hover) {
+.pillar:hover, .logo:hover { transform: translateY(-3px); box-shadow: 0 10px 28px -14px rgba(20,22,30,.35); }
+.reel .frame:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -14px rgba(20,22,30,.4); }
+.posts a:hover { transform: translateX(4px); }
+.reach:hover, .send:hover { transform: translateY(-1px); }
+}
+.reach:active, .send:active, .save:active, .back:active { transform: scale(.97); }
+.brands span { transition: transform .25s ease, border-color .2s ease; }
+@media (hover: hover) { .brands span:hover { transform: translateY(-2px); border-color: var(--fg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero > *, .stats { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero > :nth-child(2) { animation-delay: .06s; } .hero > :nth-child(3) { animation-delay: .12s; } .hero > :nth-child(4) { animation-delay: .18s; } .hero > :nth-child(5) { animation-delay: .24s; }
+  .stats { animation-delay: .3s; }
+  .js .rv { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
+  .js .rv.in { opacity: 1; transform: none; will-change: auto; }
+  .js .rv.in.pillar:hover, .js .rv.in.logo:hover { transition-delay: 0ms; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print { .rv { opacity: 1 !important; transform: none !important; } section { content-visibility: visible !important; } }
+
+/* Mobile: comfortable tap targets, no tap flash, safe areas, no text inflation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+a, button { touch-action: manipulation; }
+@media (pointer: coarse) {
+  .reach, .back, .save, .copy, .send { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .posts a { padding: 16px 0; }
+  .brands span { padding: 10px 16px; }
+}
+@media (max-width: 520px) {
+  .mailrow { flex-wrap: wrap; }
+  .contact { padding: 24px 20px; }
+}
 </style>
 </head>
 <body>
@@ -236,7 +275,7 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
   <header class="hero">
     <p class="label">Creator media kit · <span>2026</span></p>
     <div class="namerow">
-      <figure class="portrait"><img src="rak.jpg" width="720" height="900" alt="Portrait of rak in a black suit and tie"></figure>
+      <figure class="portrait"><img fetchpriority="high" decoding="async" src="rak.jpg" width="720" height="900" alt="Portrait of rak in a black suit and tie"></figure>
       <h1>rak<em>.</em></h1>
     </div>
     <p class="lede">lifestyle | fashion | hair | vlogs</p>
@@ -347,14 +386,14 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
       <h2>Brands I've worked with</h2>
     </header>
     <ul class="logos">
-      <li><span class="logo"><img src="logos/versace.svg" alt="Versace" width="190" height="34"></span><span class="kind">Luxury fashion</span></li>
-      <li><span class="logo"><img src="logos/atkinsons.svg" alt="Atkinsons London 1799" width="96" height="61"></span><span class="kind">Fragrance</span></li>
-      <li><span class="logo"><img src="logos/arabian-oud.png" alt="Arabian Oud" width="196" height="49"></span><span class="kind">Fragrance</span></li>
-      <li><span class="logo"><img src="logos/remington.png" alt="Remington" width="196" height="46"></span><span class="kind">Hair &amp; grooming</span></li>
-      <li><span class="logo"><img src="logos/buttermilk.svg" alt="Buttermilk" width="168" height="29"></span><span class="kind">Influencer agency</span></li>
-      <li><span class="logo"><img src="logos/summer.png" alt="Summer" width="190" height="25"></span><span class="kind">Influencer agency</span></li>
-      <li><span class="logo"><img src="logos/b-the-agency.png" alt="B. The Agency" width="52" height="52"></span><span class="kind">Influencer agency</span></li>
-      <li><span class="logo"><img src="logos/creator-hero.png" alt="Creator Hero" width="208" height="62"></span><span class="kind">Creator agency</span></li>
+      <li><span class="logo"><img loading="lazy" decoding="async" src="logos/versace.svg" alt="Versace" width="190" height="34"></span><span class="kind">Luxury fashion</span></li>
+      <li><span class="logo"><img loading="lazy" decoding="async" src="logos/atkinsons.png" alt="Atkinsons London 1799" width="96" height="61"></span><span class="kind">Fragrance</span></li>
+      <li><span class="logo"><img loading="lazy" decoding="async" src="logos/arabian-oud.png" alt="Arabian Oud" width="196" height="49"></span><span class="kind">Fragrance</span></li>
+      <li><span class="logo"><img loading="lazy" decoding="async" src="logos/remington.png" alt="Remington" width="196" height="46"></span><span class="kind">Hair &amp; grooming</span></li>
+      <li><span class="logo"><img loading="lazy" decoding="async" src="logos/buttermilk.svg" alt="Buttermilk" width="168" height="29"></span><span class="kind">Influencer agency</span></li>
+      <li><span class="logo"><img loading="lazy" decoding="async" src="logos/summer.png" alt="Summer" width="190" height="25"></span><span class="kind">Influencer agency</span></li>
+      <li><span class="logo"><img loading="lazy" decoding="async" src="logos/b-the-agency.png" alt="B. The Agency" width="52" height="52"></span><span class="kind">Influencer agency</span></li>
+      <li><span class="logo"><img loading="lazy" decoding="async" src="logos/creator-hero.png" alt="Creator Hero" width="208" height="62"></span><span class="kind">Creator agency</span></li>
     </ul>
     <div class="also">
       <p class="label">Also featured</p>
@@ -435,6 +474,24 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
     });
     document.getElementById('quotes').hidden = false;
   }
+
+  // Scroll reveal with light stagger (CSS only hides when .js is set and motion is allowed)
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('js')) return;
+    var groups = ['section > header', '.pillars .pillar', '.reels', '.posts li', '.logos li', '.also', '.offer > div', '.note', '.contact > *'];
+    var els = [];
+    groups.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        el.classList.add('rv'); el.style.setProperty('--d', Math.min(i, 6) * 70 + 'ms'); els.push(el);
+      });
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(function () { t.classList.remove('rv', 'in'); t.style.removeProperty('--d'); }, 1400); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    els.forEach(function (el) { io.observe(el); });
+    window.addEventListener('beforeprint', function () { els.forEach(function (el) { el.classList.add('in'); }); });
+  })();
   document.getElementById('save').addEventListener('click', () => window.print());
 </script>
 </body>
