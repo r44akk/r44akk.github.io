@@ -413,7 +413,7 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
         <circle class="track" cx="21" cy="21" r="15.915" fill="none" stroke-width="5"></circle>
         <g class="segs" transform="rotate(-90 21 21)"></g>
       </svg>
-      <div class="donut-c"><b id="dN">65%</b><span id="dL">Male</span></div>
+      <div class="donut-c"><b id="dN">55%</b><span id="dL">Male</span></div>
     </div>
     <div class="aud-side">
       <p class="label">My audience</p>
@@ -423,8 +423,9 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
         <button type="button" role="tab" data-k="loc" aria-selected="false">Location</button>
       </div>
       <ul class="aud-legend" id="dLegend">
-        <li><i style="--c:var(--volt)"></i>Male<b>65%</b></li>
-        <li><i style="--c:var(--tan)"></i>Female<b>35%</b></li>
+        <li><i style="--c:var(--volt)"></i>Male<b>55%</b></li>
+        <li><i style="--c:var(--tan)"></i>Female<b>41%</b></li>
+        <li><i style="--c:var(--muted)"></i>Other<b>4%</b></li>
       </ul>
     </div>
   </section>
@@ -664,9 +665,9 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
   })();
   (function () {
     var D = {
-      gender: [['Male', 65, 'var(--volt)'], ['Female', 35, 'var(--tan)']],
-      age: [['18\u201324', 42.7, 'var(--volt)'], ['25\u201334', 42.1, 'var(--tan)'], ['35+', 15.2, 'var(--muted)']],
-      loc: [['UK', 35.1, 'var(--volt)'], ['US', 7.3, 'var(--tan)'], ['Other', 57.6, 'var(--muted)']]
+      gender: [['Male', 55, 'var(--volt)'], ['Female', 41, 'var(--tan)'], ['Other', 4, 'var(--muted)']],
+      age: [['18\u201324', 48.3, 'var(--volt)'], ['25\u201334', 40.1, 'var(--tan)'], ['35+', 11.6, 'var(--muted)']],
+      loc: [['UK', 86.9, 'var(--volt)'], ['US', 6, 'var(--tan)'], ['Other', 7.1, 'var(--muted)']]
     };
     var segs = document.querySelector('.donut .segs'), leg = document.getElementById('dLegend'), n = document.getElementById('dN'), l = document.getElementById('dL');
     var tabs = document.querySelectorAll('.aud-tabs button'), NS = 'http://www.w3.org/2000/svg', started = false, key = 'gender';
