@@ -32,6 +32,7 @@
   --tan: #a8643a;       /* leather jacket */
   --volt-soft: #e7ecff;
   --logo: brightness(0);
+  --sheen: 84, 94, 114;
   --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -39,12 +40,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #111215; --surface: #1a1c21; --fg: #f1f0ec; --muted: #9a9ca4; --line: #2b2e35;
-    --volt: #7d97ff; --tan: #d99366; --volt-soft: #1f2640; --logo: brightness(0) invert(1); color-scheme: dark;
+    --volt: #7d97ff; --tan: #d99366; --volt-soft: #1f2640; --logo: brightness(0) invert(1); --sheen: 214, 222, 235; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #111215; --surface: #1a1c21; --fg: #f1f0ec; --muted: #9a9ca4; --line: #2b2e35;
-  --volt: #7d97ff; --tan: #d99366; --volt-soft: #1f2640; --logo: brightness(0) invert(1); color-scheme: dark;
+  --volt: #7d97ff; --tan: #d99366; --volt-soft: #1f2640; --logo: brightness(0) invert(1); --sheen: 214, 222, 235; color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -315,13 +316,17 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 .quote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px 22px; display: flex; flex-direction: column; }
 .quote::before { content: '\201C'; font-family: var(--display); font-weight: 700; font-size: 60px; line-height: 1; height: 46px; color: var(--volt); }
 /* Very soft sheen that drifts across each card, then rests */
-.quote { position: relative; overflow: hidden; --silver: color-mix(in srgb, var(--fg) 55%, #aeb8c8); }
-.quote::after { content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateX(-100%);
-  background: linear-gradient(105deg, transparent 15%, color-mix(in srgb, var(--silver) 2%, transparent) 34%, color-mix(in srgb, var(--silver) 6.5%, transparent) 50%, color-mix(in srgb, var(--silver) 2%, transparent) 66%, transparent 85%);
+.quote { position: relative; overflow: hidden; --s1: .02; --s2: .065; }
+.quote::after { content: ''; position: absolute; inset: 0 -60%; pointer-events: none; transform: translateX(-55%);
+  background: linear-gradient(105deg, rgba(var(--sheen), 0) 32%, rgba(var(--sheen), var(--s1)) 42%, rgba(var(--sheen), var(--s2)) 50%, rgba(var(--sheen), var(--s1)) 58%, rgba(var(--sheen), 0) 68%);
   animation: sheen 14s cubic-bezier(.45,.05,.55,.95) 1s infinite; }
 .quote:nth-child(even)::after { animation-delay: 3s; }
-@keyframes sheen { 0% { transform: translateX(-100%); } 46%, 100% { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { .quote::after { display: none; } }
+@keyframes sheen { 0% { transform: translateX(-55%); } 52%, 100% { transform: translateX(55%); } }
+/* Small screens need a little more strength to be visible */
+@media (max-width: 860px) { .quote { --s1: .045; --s2: .13; } }
+/* Reduced motion: nothing moves, the silver just fades in and out */
+@keyframes sheenFade { 0%, 60%, 100% { opacity: 0; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .quote::after { transform: none; opacity: 0; animation: sheenFade 14s ease-in-out 1s infinite; } }
 @media print { .quote::after { display: none; } }
 .quote blockquote { margin: 0 0 22px; font-size: 17px; line-height: 1.6; text-wrap: pretty; }
 .quote figcaption { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; color: var(--muted); }
