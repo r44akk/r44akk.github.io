@@ -97,9 +97,6 @@ button[disabled] { opacity: .6; cursor: default; }
     </fieldset>
     <label class="check"><input type="checkbox" id="ok" name="Permission to quote" value="Yes" checked><span>Happy to share in your media kit 😊 (it'd mean a lot!)</span></label>
     <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-    <input type="hidden" name="_subject" value="New feedback for rak">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
     <p class="hint">Quick note: I only use this to get better at what I do, and to quote you if you tick the box above. Anything marked just between us stays with me. Change your mind? Email r44akk@gmail.com and I will take it down.</p>
     <button type="submit" id="go">Send it</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -112,7 +109,7 @@ button[disabled] { opacity: .6; cursor: default; }
   <a class="back" href="../mediakit/">&larr; View my media kit</a>
 </main>
 <script>
-  // Google Sheet tracker: paste the Apps Script web app URL here to also log each answer to the sheet
+  // Google Apps Script web app: saves each answer to the feedback sheet and emails it to me
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDkOLolQPM2bbapsareAuqS0DqsCJoP8rOp7frHApn4_HhFNgpSMgsQK3UyufAimjp/exec';
   const f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
   f.addEventListener('submit', async (e) => {
@@ -124,12 +121,11 @@ button[disabled] { opacity: .6; cursor: default; }
       const body = new FormData(f);
       if (!document.getElementById('ok').checked) body.set('Permission to quote', 'No');
       const params = new URLSearchParams(); body.forEach((v, k) => { if (!k.startsWith('_')) params.append(k, v); });
-      // Two independent copies: the sheet and the email. If either one lands, the answer is safe.
-      const toSheet = fetch(SHEET_URL, { method: 'POST', body: params })
-        .then(r => r.text()).then(t => { if (t.trim() !== 'ok') throw new Error('sheet'); });
-      const toEmail = fetch('https://formsubmit.co/ajax/r44akk@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body })
-        .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok || String(j.success) === 'false') throw new Error('email'); });
-      await Promise.any([toSheet, toEmail]);
+      // The script saves the answer to the sheet and emails it to me, then replies 'ok'. Bots that fill the hidden field are skipped.
+      if (!body.get('_honey')) {
+        const r = await fetch(SHEET_URL, { method: 'POST', body: params });
+        if ((await r.text()).trim() !== 'ok') throw new Error('failed');
+      }
       f.hidden = true; document.getElementById('thanks').hidden = false; scrollTo({ top: 0 });
     } catch (err) {
       msg.className = 'msg err';
