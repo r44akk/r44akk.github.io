@@ -591,7 +591,10 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
   });
   // Testimonials: approved feedback is read live from a published Google Sheet tab (CSV link below).
   // Only rows you mark as approved in the sheet reach that tab, so nothing goes public without your OK.
-  const QUOTES = [];                 // optional hand-written quotes: { text, name, role, brand }
+  const QUOTES = [                   // hand-written quotes: { text, name, role, brand }
+    { name: 'Zoya', role: 'Creator Executive', brand: 'Buttermilk Agency',
+      text: "It's been such a pleasure working with Rak! He consistently creates engaging, high-quality content that performs really well. His communication has always been great, and whenever any revisions were needed, he was incredibly quick to take feedback on board and make the necessary amendments. He always ensured deadlines were met and made the whole collaboration process so smooth and enjoyable. Rak has been an absolute pleasure to work with, and I'd love the opportunity to collaborate with him again in the future!" }
+  ];
   const QUOTES_CSV_URL = '';         // paste the "Publish to web" CSV link of the Public tab here
   function renderQuotes(items) {
     if (!items.length) return;
