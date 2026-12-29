@@ -298,10 +298,25 @@ section h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing
 
 [hidden] { display: none !important; }
 /* Testimonials: hidden until there is at least one quote in QUOTES (see script) */
-.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.quotes { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.quotes .quote { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+/* Two or more quotes: one sideways row, with the next one peeking in */
+.quotes.many { padding-bottom: 12px; }
+.quotes.many .quote { flex-basis: min(84%, 460px); }
+#quotes > header { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.quote-nav { display: none; gap: 8px; }
+.quote-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; transition: border-color .2s, opacity .2s, transform .2s; }
+.quote-nav button:hover:not(:disabled) { border-color: var(--fg); }
+.quote-nav button:active:not(:disabled) { transform: scale(.94); }
+.quote-nav button:disabled { opacity: .35; cursor: default; }
+@media (min-width: 861px) { .quote-nav:not([hidden]) { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .quotes { scroll-behavior: auto; } }
+@media print { .quotes, .quotes.many { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; } .quote-nav, .quote-nav:not([hidden]) { display: none; } }
 .quote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; align-content: space-between; }
 .quote blockquote { margin: 0; font-size: 17px; line-height: 1.5; }
-.quote figcaption { display: grid; gap: 2px; font-size: 14px; color: var(--muted); }
+.quote figcaption { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
+.quote .who { display: grid; gap: 2px; min-width: 0; }
+.quote .qlogo { flex: none; width: auto; height: auto; max-width: 110px; max-height: 32px; object-fit: contain; filter: var(--logo); opacity: .85; }
 .quote figcaption b { color: var(--fg); font-weight: 600; }
 
 .aud { display: flex; align-items: center; gap: 20px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; width: 100%; }
@@ -534,10 +549,16 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
 
   <section id="quotes" hidden>
     <header>
-      <p class="label">Testimonials</p>
-      <h2>What brands say</h2>
+      <div>
+        <p class="label">Testimonials</p>
+        <h2>What brands say</h2>
+      </div>
+      <div class="quote-nav" id="quoteNav" aria-label="Scroll testimonials" hidden>
+        <button type="button" id="quotePrev" aria-label="Previous testimonials">&larr;</button>
+        <button type="button" id="quoteNext" aria-label="Next testimonials">&rarr;</button>
+      </div>
     </header>
-    <div class="quotes" id="quoteList"></div>
+    <div class="quotes" id="quoteList" role="region" aria-label="Testimonials"></div>
   </section>
 
   <section>
@@ -591,11 +612,25 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
   });
   // Testimonials: approved feedback is read live from a published Google Sheet tab (CSV link below).
   // Only rows you mark as approved in the sheet reach that tab, so nothing goes public without your OK.
-  const QUOTES = [                   // hand-written quotes: { text, name, role, brand }
-    { name: 'Zoya', role: 'Creator Executive', brand: 'Buttermilk Agency',
+  const QUOTES = [                   // approved quotes, newest first: { name, role, brand, logo (optional, from logos/), text }
+    { name: 'Zoya', role: 'Creator Executive', brand: 'Buttermilk Agency', logo: 'logos/buttermilk.svg',
       text: "It's been such a pleasure working with Rak! He consistently creates engaging, high-quality content that performs really well. His communication has always been great, and whenever any revisions were needed, he was incredibly quick to take feedback on board and make the necessary amendments. He always ensured deadlines were met and made the whole collaboration process so smooth and enjoyable. Rak has been an absolute pleasure to work with, and I'd love the opportunity to collaborate with him again in the future!" }
   ];
   const QUOTES_CSV_URL = '';         // paste the "Publish to web" CSV link of the Public tab here
+  function syncQuotes() {
+    const l = document.getElementById('quoteList');
+    document.getElementById('quoteNav').hidden = l.scrollWidth <= l.clientWidth + 4;
+    document.getElementById('quotePrev').disabled = l.scrollLeft < 4;
+    document.getElementById('quoteNext').disabled = l.scrollLeft + l.clientWidth >= l.scrollWidth - 4;
+  }
+  function stepQuotes(dir) {
+    const l = document.getElementById('quoteList'), q = l.querySelector('.quote');
+    if (q) l.scrollBy({ left: dir * (q.getBoundingClientRect().width + 16), behavior: 'smooth' });
+  }
+  document.getElementById('quotePrev').addEventListener('click', () => stepQuotes(-1));
+  document.getElementById('quoteNext').addEventListener('click', () => stepQuotes(1));
+  document.getElementById('quoteList').addEventListener('scroll', () => requestAnimationFrame(syncQuotes), { passive: true });
+  addEventListener('resize', syncQuotes);
   function renderQuotes(items) {
     if (!items.length) return;
     const list = document.getElementById('quoteList'); list.textContent = '';
@@ -605,9 +640,14 @@ section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: 
       const cap = document.createElement('figcaption');
       const b = document.createElement('b'); b.textContent = q.name;
       const sub = document.createElement('span'); sub.textContent = [q.role, q.brand].filter(Boolean).join(', ');
-      cap.append(b, sub); fig.append(bq, cap); list.append(fig);
+      const who = document.createElement('div'); who.className = 'who'; who.append(b, sub); cap.append(who);
+      if (q.logo) { const im = document.createElement('img'); im.className = 'qlogo'; im.src = q.logo; im.alt = q.brand + ' logo'; im.loading = 'lazy'; im.onerror = () => im.remove(); cap.append(im); }
+      fig.append(bq, cap); list.append(fig);
     });
     document.getElementById('quotes').hidden = false;
+    list.classList.toggle('many', items.length > 1);
+    if (items.length > 1) list.tabIndex = 0;
+    syncQuotes();
   }
   function parseCSV(t) {
     const rows = []; let row = [], f = '', q = false;
